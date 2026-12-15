@@ -193,6 +193,29 @@
 <section class="cta">
   <h2>فروشگاهت را امروز راه بینداز</h2>
   <p>یک پیام در تلگرام کافی است.</p>
+  <form id="order-form" class="order-form">
+    <label>نام و نام خانوادگی
+      <input type="text" name="name" required>
+    </label>
+    <label>شماره موبایل
+      <input type="tel" name="mobile" required>
+    </label>
+    <label>انتخاب پلن
+      <select name="plan">
+        <option>نوبت‌دهی - پایه</option>
+        <option>نوبت‌دهی - حرفه‌ای</option>
+        <option>فروشگاهی - پایه</option>
+        <option>فروشگاهی - حرفه‌ای</option>
+      </select>
+    </label>
+    <button type="submit" class="btn">شروع با ۳ روز تست رایگان</button>
+  </form>
+  <div id="order-result" class="order-result" hidden>
+    <p>این پیام را کپی کن و برای ما در تلگرام بفرست:</p>
+    <textarea id="order-text" rows="5" readonly></textarea>
+  </div>
+  <script src="/order.js" defer></script>
+
   <a class="btn" href="tg://resolve?domain=ebiefgh62">پیام در تلگرام</a>
 </section>
 </main>
