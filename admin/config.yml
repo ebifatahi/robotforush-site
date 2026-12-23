@@ -43,3 +43,16 @@ collections:
               - { label: "قیمت ماهانه (تومان)", name: monthly, widget: number, value_type: int }
               - { label: "روز تست رایگان", name: trial_days, widget: number, value_type: int }
               - { label: "پلن برجسته باشد؟", name: highlighted, widget: boolean, default: false }
+
+  - name: pages
+    label: "صفحه‌های متنی"
+    folder: content/pages
+    create: false
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: "عنوان صفحه (برای مرورگر)", name: title, widget: string }
+      - { label: "عنوان بالای صفحه", name: heading, widget: string }
+      - { label: "توضیح کوتاه (برای گوگل)", name: description, widget: text }
+      - { label: "مسیر صفحه (مثلاً about/)", name: path, widget: string }
+      - { label: "متن صفحه", name: body, widget: markdown }
