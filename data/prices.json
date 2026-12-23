@@ -2,7 +2,7 @@
   "plans": [
     {
       "name": "ساده",
-      "monthly": 1500000,
+      "monthly": 15000000,
       "quarterly": 4500000,
       "trial_days": 3,
       "highlighted": false
