@@ -5,6 +5,7 @@ const { marked } = require("marked");
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, "content", "pages");
+const NOTICE = "<!-- این فایل خودکار ساخته می‌شود. برای تغییر، فقط content/pages را ویرایش کنید. -->";
 
 const HEADER = `<header class="top">
   <a class="brand" href="/"><i>🤖</i> روبات‌فروش</a>
@@ -35,6 +36,7 @@ for (const file of files) {
   const html = `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+${NOTICE}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(data.title)}</title>
