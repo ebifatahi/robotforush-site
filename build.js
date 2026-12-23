@@ -51,6 +51,7 @@ ${marked.parse(content)}
 </article>
 </main>
 ${FOOTER}
+<script src="/widget.js?v=1" defer></script>
 </body>
 </html>
 `;
