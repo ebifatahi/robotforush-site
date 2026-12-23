@@ -47,7 +47,7 @@ collections:
   - name: pages
     label: "صفحه‌های متنی"
     folder: content/pages
-    create: false
+    create: true
     slug: "{{slug}}"
     extension: md
     fields:
