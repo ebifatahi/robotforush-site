@@ -7,6 +7,8 @@ const ROOT = __dirname;
 const SRC = path.join(ROOT, "content", "pages");
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "site.json"), "utf8"));
 const NOTICE = "<!-- این فایل خودکار ساخته می‌شود. برای تغییر، فقط content/pages را ویرایش کنید. -->";
+const GUIDE_START = "<!-- guide-list:start -->";
+const GUIDE_END = "<!-- guide-list:end -->";
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -37,11 +39,29 @@ function walkHtml(dir, out = []) {
   return out;
 }
 
-// ۱) ساختن صفحه‌های Markdown
-const files = fs.readdirSync(SRC).filter((f) => f.endsWith(".md"));
+// ۱) خواندن همهٔ صفحه‌های Markdown یک‌بار
+const pages = fs
+  .readdirSync(SRC)
+  .filter((f) => f.endsWith(".md"))
+  .map((file) => {
+    const { data, content } = matter(fs.readFileSync(path.join(SRC, file), "utf8"));
+    return { file, data, content };
+  });
 
-for (const file of files) {
-  const { data, content } = matter(fs.readFileSync(path.join(SRC, file), "utf8"));
+// ۲) فهرست خودکار مقاله‌های راهنما (هر صفحه‌ای که مسیرش با guide/ شروع شود)
+const guideItems = pages
+  .filter((p) => String(p.data.path || "").startsWith("guide/") && p.data.path !== "guide/")
+  .sort(
+    (a, b) =>
+      (a.data.order ?? 999) - (b.data.order ?? 999) ||
+      String(a.data.heading).localeCompare(String(b.data.heading), "fa")
+  )
+  .map((p) => `- [${p.data.heading}](/${p.data.path})`)
+  .join("\n");
+
+// ۳) ساختن صفحه‌های Markdown
+for (const p of pages) {
+  const { file, data, content } = p;
   const out = String(data.path || "");
 
   if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*\/$/.test(out)) {
@@ -49,6 +69,14 @@ for (const file of files) {
   }
   if (!data.title || !data.heading) {
     throw new Error(`${file}: title و heading لازم است`);
+  }
+
+  let body = content;
+  if (body.includes(GUIDE_START) && body.includes(GUIDE_END)) {
+    body = body.replace(
+      /<!-- guide-list:start -->[\s\S]*?<!-- guide-list:end -->/,
+      () => `${GUIDE_START}\n\n${guideItems}\n\n${GUIDE_END}`
+    );
   }
 
   const html = `<!doctype html>
@@ -67,7 +95,7 @@ ${renderHeader()}
 <main>
 <article class="block article">
 <h1 class="art-title">${esc(data.heading)}</h1>
-${marked.parse(content)}
+${marked.parse(body)}
 </article>
 </main>
 ${renderFooter()}
@@ -82,9 +110,9 @@ ${renderFooter()}
   console.log("built:", out);
 }
 
-// ۲) به‌روزرسانی منو و فوتر در همهٔ صفحه‌های HTML
+// ۴) به‌روزرسانی هدر و فوتر در همهٔ صفحه‌های HTML
 let updated = 0;
-let skipped = [];
+const skipped = [];
 
 for (const file of walkHtml(ROOT)) {
   const before = fs.readFileSync(file, "utf8");

@@ -42,9 +42,10 @@ path: guide/
 
 ## مقاله‌های بیشتر
 
-- [ربات فروشگاهی تلگرام یا سایت فروشگاهی؟ کدام برای فروش بهتر است](/guide/telegram-bot-vs-website/)
-- [آموزش ساخت ربات تلگرام با BotFather](/guide/botfather/)
-[راهنمای راه‌اندازی ربات نوبت‌دهی](/guide/booking-setup/)
+<!-- guide-list:start -->
+<!-- guide-list:end -->
+
+
 
 <div class="trial">🎁 ۳ روز تست رایگان؛ بدون پرداخت و بدون تعهد</div>
 
