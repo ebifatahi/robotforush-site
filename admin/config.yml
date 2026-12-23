@@ -25,6 +25,5 @@ collections:
             fields:
               - { label: "نام پلن", name: name, widget: string }
               - { label: "قیمت ماهانه (تومان)", name: monthly, widget: number, value_type: int }
-              - { label: "قیمت سه‌ماهه (تومان)", name: quarterly, widget: number, value_type: int }
               - { label: "روز تست رایگان", name: trial_days, widget: number, value_type: int }
               - { label: "پلن برجسته باشد؟", name: highlighted, widget: boolean, default: false }

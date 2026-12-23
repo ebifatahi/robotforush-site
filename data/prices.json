@@ -1,16 +1,14 @@
 {
   "plans": [
     {
-      "name": "ساده",
-      "monthly": 1500000,
-      "quarterly": 4500000,
+      "name": "پایه",
+      "monthly": 299000,
       "trial_days": 3,
       "highlighted": false
     },
     {
-      "name": "کامل",
-      "monthly": 5000000,
-      "quarterly": 15000000,
+      "name": "حرفه‌ای",
+      "monthly": 499000,
       "trial_days": 3,
       "highlighted": true
     }
