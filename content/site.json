@@ -1,0 +1,24 @@
+{
+  "menu": [
+    { "label": "صفحه‌ی اصلی", "url": "/" },
+    { "label": "امکانات", "url": "/#features" },
+    { "label": "پلن‌ها", "url": "/#plans" },
+    { "label": "ربات نوبت‌دهی", "url": "/booking/" },
+    { "label": "نوبت‌دهی آرایشگاه", "url": "/booking/salon/" },
+    { "label": "راهنما", "url": "/guide/" },
+    { "label": "درباره ما", "url": "/about/" },
+    { "label": "تماس", "url": "/contact/" }
+  ],
+  "cta": { "label": "شروع کن", "url": "https://t.me/ebiefgh62" },
+  "footer": [
+    { "label": "راهنما", "url": "/guide/" },
+    { "label": "ربات نوبت‌دهی", "url": "/booking/" },
+    { "label": "نوبت‌دهی آرایشگاه", "url": "/booking/salon/" },
+    { "label": "درباره ما", "url": "/about/" },
+    { "label": "تماس", "url": "/contact/" },
+    { "label": "کانال تلگرام", "url": "https://t.me/robotforush" },
+    { "label": "قوانین", "url": "/terms/" },
+    { "label": "حریم خصوصی", "url": "/privacy/" }
+  ],
+  "copyright": "© روبات‌فروش robotforush.ir"
+}
