@@ -14,7 +14,7 @@ const HEADER = `<header class="top">
   <a class="btn sm" href="tg://resolve?domain=ebiefgh62">شروع کن</a>
 </header>`;
 
-const FOOTER = `<footer><a href="/guide/">راهنما</a> · <a href="/booking/">ربات نوبت‌دهی</a><a href="/booking/salon/">نوبت‌دهی آرایشگاه</a> · <a href="/about/">درباره ما</a> · <a href="/contact/">تماس</a> · <a href="tg://resolve?domain=robotforush">کانال تلگرام</a> · <a href="/terms/">قوانین</a> · <a href="/privacy/">حریم خصوصی</a><br>© روبات‌فروش · robotforush.ir</footer>`;
+const FOOTER = `<footer><a href="/guide/">راهنما</a> · <a href="/booking/">ربات نوبت‌دهی</a> · <a href="/booking/salon/">نوبت‌دهی آرایشگاه</a> · <a href="/about/">درباره ما</a> · <a href="/contact/">تماس</a> · <a href="tg://resolve?domain=robotforush">کانال تلگرام</a> · <a href="/terms/">قوانین</a> · <a href="/privacy/">حریم خصوصی</a><br>© روبات‌فروش · robotforush.ir</footer>`;
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
