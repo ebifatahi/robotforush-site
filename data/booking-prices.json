@@ -1,0 +1,16 @@
+{
+  "plans": [
+    {
+      "name": "پایه",
+      "monthly": 399000,
+      "trial_days": 3,
+      "highlighted": false
+    },
+    {
+      "name": "حرفه‌ای",
+      "monthly": 799000,
+      "trial_days": 3,
+      "highlighted": true
+    }
+  ]
+}

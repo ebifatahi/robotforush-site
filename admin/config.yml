@@ -27,3 +27,19 @@ collections:
               - { label: "قیمت ماهانه (تومان)", name: monthly, widget: number, value_type: int }
               - { label: "روز تست رایگان", name: trial_days, widget: number, value_type: int }
               - { label: "پلن برجسته باشد؟", name: highlighted, widget: boolean, default: false }
+
+  - name: booking_prices
+    label: "قیمت‌های ربات نوبت‌دهی"
+    files:
+      - name: booking_plans
+        label: "پلن‌های ربات نوبت‌دهی"
+        file: data/booking-prices.json
+        fields:
+          - label: "پلن‌ها"
+            name: plans
+            widget: list
+            fields:
+              - { label: "نام پلن", name: name, widget: string }
+              - { label: "قیمت ماهانه (تومان)", name: monthly, widget: number, value_type: int }
+              - { label: "روز تست رایگان", name: trial_days, widget: number, value_type: int }
+              - { label: "پلن برجسته باشد؟", name: highlighted, widget: boolean, default: false }
