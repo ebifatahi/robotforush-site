@@ -10,11 +10,11 @@ const NOTICE = "<!-- این فایل خودکار ساخته می‌شود. بر
 const HEADER = `<header class="top">
   <a class="brand" href="/"><i>🤖</i> روبات‌فروش</a>
   <input type="checkbox" id="mn" class="mn-t"><label for="mn" class="mn-b" aria-label="منو">☰</label>
-  <nav class="mn"><a href="/">صفحه‌ی اصلی</a><a href="/#features">امکانات</a><a href="/#plans">پلن‌ها</a><a href="/booking/">ربات نوبت‌دهی</a><a href="/guide/">راهنما</a><a href="/about/">درباره ما</a><a href="/contact/">تماس</a></nav>
+  <nav class="mn"><a href="/">صفحه‌ی اصلی</a><a href="/#features">امکانات</a><a href="/#plans">پلن‌ها</a><a href="/booking/">ربات نوبت‌دهی</a><a href="/booking/salon/">نوبت‌دهی آرایشگاه</a><a href="/guide/">راهنما</a><a href="/about/">درباره ما</a><a href="/contact/">تماس</a></nav>
   <a class="btn sm" href="tg://resolve?domain=ebiefgh62">شروع کن</a>
 </header>`;
 
-const FOOTER = `<footer><a href="/guide/">راهنما</a> · <a href="/booking/">ربات نوبت‌دهی</a> · <a href="/about/">درباره ما</a> · <a href="/contact/">تماس</a> · <a href="tg://resolve?domain=robotforush">کانال تلگرام</a> · <a href="/terms/">قوانین</a> · <a href="/privacy/">حریم خصوصی</a><br>© روبات‌فروش · robotforush.ir</footer>`;
+const FOOTER = `<footer><a href="/guide/">راهنما</a> · <a href="/booking/">ربات نوبت‌دهی</a><a href="/booking/salon/">نوبت‌دهی آرایشگاه</a> · <a href="/about/">درباره ما</a> · <a href="/contact/">تماس</a> · <a href="tg://resolve?domain=robotforush">کانال تلگرام</a> · <a href="/terms/">قوانین</a> · <a href="/privacy/">حریم خصوصی</a><br>© روبات‌فروش · robotforush.ir</footer>`;
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
